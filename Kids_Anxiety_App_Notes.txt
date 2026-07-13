@@ -1,0 +1,26 @@
+# Kids Anxiety App Notes
+
+## Updates To Consider
+- There is currently no back option once a button is selected
+
+## Format Specific 
+- Each botton is on top one another. Add some spacing
+- Color the emoji faces or change those button specific colors(Mood Panel)? 
+- Background picture or color
+- Add menu option to task/tool bar instead of back button? 
+- Center things its all currently on the left
+
+## JournalPane Issue
+- when typing the "You're feeling: " and "Save" button are moving with the text
+    -- FIXED
+- Color the background so the textbox is more clear
+
+## MoodPanel
+- Make the appearance better
+- give ideas or motivation for each moodscore
+- give a prompt for them to journal it instead of pulling up the text box forcing them to
+- Anxious feeling button
+- Nervous feeling button
+- Silly feeling btn
+- Super Happy feeling btn
+- Shy feeling btn

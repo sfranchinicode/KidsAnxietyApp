@@ -1,0 +1,253 @@
+Kids Anxiety Support App
+Capstone Project Roadmap
+June 2026 — November 2026
+
+
+
+About This Project
+A child-friendly mental wellness desktop app built in Java (Swing) that helps kids express emotions, journal their thoughts, and ask for support. Designed to give parents meaningful insight into their child's emotional wellbeing.
+This project is inspired by someone who struggles to open up — built with care and purpose.
+
+Tech Stack
+Java (Swing) — desktop UI
+SQLite — local database (replacing text files)
+File I/O — journal, mood, comfort, notifications
+AppState — shared state management across panels
+
+Current Progress (End of May 2026)
+✅  ChildHomePanel.java — complete
+✅  MoodPanel.java — complete
+✅  AppState.java — complete
+✅  JournalPanel.java — complete
+✅   ComfortPanel.java — in progress
+⬜  ParentHomePanel.java — not started
+✅  Main.java — not started
+
+
+
+
+Month-by-Month Plan
+
+June 2026 — Foundation & Core Child Features
+June
+Goal: A working app a child can use end to end
+✅ Done
+ChildHomePanel.java
+✅ Done
+MoodPanel.java
+✅ Done
+AppState.java
+✅ Done
+JournalPanel.java
+✅ Done
+ComfortPanel.java
+✅ Done
+Main.java — wire everything together
+✅ Done
+Basic UI polish — colours, fonts, child friendly
+⬜ Todo
+Fix known bugs from Python version
+⬜ Todo
+Test full child flow start to finish
+🎯 Milestone: A child can log in, check mood, journal, and ask for help
+
+
+July 2026 — Parent Features
+July
+Goal: Parents can see what their child is doing
+✅ Done
+ParentHomePanel.java
+⬜ Todo
+AlertsPanel — read notifications
+✅ Done
+MoodJournalOverviewPanel
+✅ Done
+Basic navigation between parent and child views
+✅ Done
+Fix bugs identified in Python overview screen
+🎯 Milestone: A parent can log in and see alerts and mood overview
+
+
+August 2026 — Data & Storage Upgrade
+August
+Goal: Replace text files with a real database
+⬜ Todo
+Learn basic SQLite
+⬜ Todo
+Replace journal_entries.txt with database table
+⬜ Todo
+Replace comfort_responses.txt with database table
+⬜ Todo
+Replace notifications.txt with database table
+⬜ Todo
+Replace mood_log.txt with database table
+⬜ Todo
+Update all panels to read/write from database
+🎯 Milestone: App uses SQLite instead of text files
+
+
+September 2026 — Authentication & Security
+September
+Goal: Kids and parents have separate secure logins
+⬜ Todo
+Login screen
+⬜ Todo
+Basic password system
+⬜ Todo
+Parent vs child role routing
+⬜ Todo
+Simple session management
+⬜ Todo
+Protect parent screens from child access
+🎯 Milestone: Login system working for both roles
+
+
+October 2026 — Polish & Extra Features
+October
+Goal: App looks and feels professional
+⬜ Todo
+Child friendly UI overhaul — colours, fonts, emojis
+⬜ Todo
+At least one calming activity (breathing exercise)
+⬜ Todo
+Input validation across all screens
+⬜ Todo
+Error handling improvements
+⬜ Todo
+Mood chart/graph for parent overview
+⬜ Todo
+Code cleanup and comments throughout
+🎯 Milestone: App looks and feels capstone ready
+
+
+November 2026 — Capstone Prep
+November
+Goal: Ready to present and submit
+⬜ Todo
+Full end to end testing
+⬜ Todo
+Fix any remaining bugs
+⬜ Todo
+Write documentation and update README
+⬜ Todo
+Prepare presentation and demo
+⬜ Todo
+Backup and version control check
+🎯 Milestone: Ready to submit and present 🎓
+
+
+
+Important Notes
+When you get your official dates in June:
+If capstone starts late November → this plan is perfect
+If it starts early November → move October polish into September
+If it starts December → bonus time for cloud storage
+
+Realistic expectations:
+Some months will feel slow — that is normal
+August (database) will be the hardest month
+September (auth) is second hardest
+Do not skip testing — it will save you in November
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I have carried their words long enough
+The trail strips me down to the bones. 
+All that’s left is my heart, my soul, and the man I know myself to be.
+Out there, I grieve the way I grieve, feel what I feel, and live by my own truth.
+Every mile carries my past with me while carrying me father from the man others said I was.
+The finish line is where I reclaim myself. 
+This isn’t for them. 
+It’s for me.
+
+
+
+
+I have carried their words long enough
+The trail strips me down to the bones. 
+All that’s left is my heart, my soul, and the man I know myself to be.
+Out there, I grieve the way I grieve, feel what I feel, and live by my own truth.
+Every mile carries my past with me while carrying me father from the man others said I was.
+The finish line is where I reclaim myself. 
+This isn’t for them. 
+It’s for me.
+
+
+
+
+I have carried their words long enough
+The trail strips me down to the bones. 
+All that’s left is my heart, my soul, and the man I know myself to be.
+Out there, I grieve the way I grieve, feel what I feel, and live by my own truth.
+Every mile carries my past with me while carrying me father from the man others said I was.
+The finish line is where I reclaim myself. 
+This isn’t for them. 
+It’s for me.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I have carried their words long enough
+The trail strips me down to the bones. 
+All that’s left is my heart, my soul, and the man I know myself to be.
+Out there, I grieve the way I grieve, feel what I feel, and live by my own truth.
+Every mile carries my past with me while carrying me father from the man others said I was.
+The finish line is where I reclaim myself. 
+This isn’t for them. 
+It’s for me.
