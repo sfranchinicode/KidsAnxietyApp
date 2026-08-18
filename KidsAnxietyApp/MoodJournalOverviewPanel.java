@@ -1,5 +1,7 @@
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
@@ -10,9 +12,16 @@ public class MoodJournalOverviewPanel extends BasePanel {
     public MoodJournalOverviewPanel(JFrame frame) {
         super();
 
+        setMenu(frame, "Parent");
+        setBackground(new Color(255, 255, 204));
+        add(Box.createVerticalGlue()); // Push content down
+
         JLabel title = new JLabel("Mood & Journal Overview");
+        title.setFont(new Font("Times New Roman", Font.BOLD, 20));
         title.setAlignmentX(CENTER_ALIGNMENT);
         add(title);
+
+        add(Box.createRigidArea(new java.awt.Dimension(0,20)));
 
         // Same mood-to-score mapping in MoodPanel
         LinkedHashMap<String, Integer> moodScores = new LinkedHashMap<>();
@@ -97,8 +106,9 @@ public class MoodJournalOverviewPanel extends BasePanel {
         info.append(recentMoods.isEmpty() ? "None" : String.join(", ", recentMoods));
         info.append("\n\n");
         info.append(String.format("Average mood (0-5): %.2f\n\n", avgMood));
-        info.append(String.format("Average journal entry length (words): %.1f\n\n", avgWords));
-        info.append("Last journal entry time; ");
+        info.append(String.format("Average journal entry length: %.1f", avgWords));
+        info.append(" words\n\n");
+        info.append("Last journal entry time: ");
         info.append(lastEntryTime != null ? lastEntryTime : "None");
 
         JTextArea infoArea = new JTextArea(info.toString());
@@ -110,6 +120,8 @@ public class MoodJournalOverviewPanel extends BasePanel {
         scrollPane.setMaximumSize(new Dimension(400, 300));
         add(scrollPane);
 
+        add(Box.createRigidArea(new java.awt.Dimension(0,10)));
+
         JButton backBtn = new JButton("Back");
         backBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
         backBtn.addActionListener(e -> {
@@ -118,5 +130,7 @@ public class MoodJournalOverviewPanel extends BasePanel {
             frame.revalidate();
         });
         add(backBtn);
+
+        add(Box.createVerticalGlue()); // Push content up
     }
 }

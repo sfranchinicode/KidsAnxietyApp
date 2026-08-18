@@ -14,6 +14,8 @@ public class JournalPanel extends BasePanel {
     public JournalPanel(JFrame frame) {
         super(); 
 
+        setMenu(frame, "child");
+
         // Mood label using AppState
         JLabel moodLabel = new JLabel("You're feeling: " + AppState.selectedMood);
         moodLabel.setAlignmentX(Component.CENTER_ALIGNMENT);

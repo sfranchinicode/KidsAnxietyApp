@@ -1,5 +1,4 @@
-import java.awt.Component;
-import java.awt.Dimension;
+import java.awt.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import javax.swing.*;
@@ -7,10 +6,16 @@ import javax.swing.*;
 public class AlertsPanel extends BasePanel {
     public AlertsPanel (JFrame frame) {
         super();
+
+        setMenu(frame, "Parent");
+        setBackground(new Color(0, 153, 76));
         
         JLabel title = new JLabel("Alerts and Notifications");
+        title.setFont(new Font("Times New Roman", Font.BOLD, 20));
         title.setAlignmentX(CENTER_ALIGNMENT);
         add(title);
+
+        add(Box.createRigidArea(new java.awt.Dimension(0,20)));
 
         JTextArea alertArea = new JTextArea();
         applyTextAreaSettings(alertArea);
@@ -35,6 +40,8 @@ public class AlertsPanel extends BasePanel {
         scrollPane.setAlignmentX(Component.CENTER_ALIGNMENT);
         scrollPane.setMaximumSize(new Dimension(400, 350));
         add(scrollPane);
+
+        add(Box.createRigidArea(new java.awt.Dimension(0,10)));
 
         // Back button to return to parent home
         JButton backBtn = new JButton("Back");

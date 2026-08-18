@@ -1,3 +1,4 @@
+import java.awt.Font;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.time.LocalDateTime;
@@ -10,8 +11,15 @@ import javax.swing.*;
 public class ComfortPanel extends BasePanel {
     public ComfortPanel(JFrame frame) {
 
+        setMenu(frame, "child");
+        add(Box.createVerticalGlue());
+
         JLabel needsLabel = new JLabel("What do you feel like you need right now?");
+        needsLabel.setFont(new Font("Times New Roman", Font.BOLD, 20));
+        needsLabel.setAlignmentX(CENTER_ALIGNMENT);
         add(needsLabel);
+
+        add(Box.createRigidArea(new java.awt.Dimension(0,20)));
 
         List<String> needsList = new ArrayList<>();
         needsList.add("I could use a hug.");
@@ -23,6 +31,7 @@ public class ComfortPanel extends BasePanel {
         for (String option : needsList) {
             
             JButton btn = new JButton(option);
+            btn.setAlignmentX(CENTER_ALIGNMENT);
             btn.addActionListener (e -> {
                 try {
                     String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
@@ -59,7 +68,9 @@ public class ComfortPanel extends BasePanel {
                     ex.printStackTrace();
                 }
             });
-            add(btn); 
-        }      
+            add(btn);
+            add(Box.createRigidArea(new java.awt.Dimension(0, 10))); 
+        }     
+        add(Box.createVerticalGlue()); 
     }
 }

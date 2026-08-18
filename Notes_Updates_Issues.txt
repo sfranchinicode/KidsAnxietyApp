@@ -1,0 +1,9 @@
+Kids_Anxiety_App Notes
+
+- incorporate a picture style background? (use Image?)
+- make each panels background different?
+- Add back button option for child panels
+- Add exit option/main menu option when done selecting mood.
+	- Maybe do a boolean for journal entry after mood selection instead.
+- Make buttons "pop" with a color 
+- Find softer blue background for kids. 
