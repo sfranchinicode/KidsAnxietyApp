@@ -1,0 +1,7 @@
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Text fiels
+*.txt
