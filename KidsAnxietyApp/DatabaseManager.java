@@ -1,6 +1,7 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class DatabaseManager {
     
@@ -19,11 +20,111 @@ public class DatabaseManager {
         }
     }
 
+    // Builds the tables use void to return nothing
+    public static void createTables () {
+
+        String sql = "CREATE TABLE IF NOT EXISTS Users (" +
+            "user_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "username TEXT NOT NULL UNIQUE, " +  // No duplicate usernames
+            "password_hash TEXT NOT NULL, " + 
+            "salt TEXT NOT NULL, " +  // Stored as text (hashed in Java)
+            "role TEXT NOT NULL" +  // "child" or "parent"
+            ");";
+        
+        try (Connection conn = getConnection(); 
+            Statement stmt = conn.createStatement()) {
+                stmt.execute(sql);
+                System.out.println("Users table ready.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+        String parentchild = "CREATE TABLE IF NOT EXISTS ParentChild (" +
+            "parent_id INTEGER NOT NULL, " +
+            "child_id INTEGER NOT NULL, " +
+            "FOREIGN KEY (parent_id) REFERENCES Users(user_id), " +
+            "FOREIGN KEY (child_id) REFERENCES Users(user_id)" +
+            ");";
+
+        try (Connection conn = getConnection(); 
+            Statement stmt = conn.createStatement()) {
+                stmt.execute(parentchild);
+                System.out.println("ParentChild table ready.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+        String moods = "CREATE TABLE IF NOT EXISTS MoodEntries (" +
+            "mood_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "child_id INTEGER NOT NULL, " +
+            "mood_value INTEGER NOT NULL, " +
+            "created_at TEXT NOT NULL, " +
+            "FOREIGN KEY (child_id) REFERENCES Users(user_id)" +
+            ");";
+
+        try (Connection conn = getConnection();
+            Statement stmt = conn.createStatement()) {
+                stmt.execute(moods);
+                System.out.println("MoodEntries table ready.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+        String journalentries = "CREATE TABLE IF NOT EXISTS JournalEntries (" +
+            "journal_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "child_id INTEGER NOT NULL, " +
+            "entry_text TEXT NOT NULL, " +
+            "created_at TEXT NOT NULL, " +
+            "FOREIGN KEY (child_id) REFERENCES Users(user_id)" +
+            ");";
+
+        try (Connection conn = getConnection(); 
+            Statement stmt = conn.createStatement()) {
+                stmt.execute(journalentries);
+                System.out.println("JournalEntries table ready.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+        String comfortresponses = "CREATE TABLE IF NOT EXISTS ComfortResponses (" +
+            "response_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "child_id INTEGER NOT NULL, " +
+            "request_text TEXT NOT NULL, " +
+            "response_text TEXT, " +
+            "created_at TEXT NOT NULL, " +
+            "FOREIGN KEY (child_id) REFERENCES Users(user_id)" +
+            ");";
+
+        try (Connection conn = getConnection(); 
+            Statement stmt = conn.createStatement()) {
+                stmt.execute(comfortresponses);
+                System.out.println("ComfortResponses table ready.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+        String notifications = "CREATE TABLE IF NOT EXISTS Notifications (" +
+            "notification_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "parent_id INTEGER NOT NULL, " +
+            "child_id INTEGER NOT NULL, " +
+            "message TEXT NOT NULL, " +
+            "is_read INTEGER DEFAULT 0, " +
+            "created_at TEXT NOT NULL, " +
+            "FOREIGN KEY (parent_id) REFERENCES Users(user_id), " +
+            "FOREIGN KEY (child_id) REFERENCES Users(user_id)" +
+            ");";
+
+        try (Connection conn = getConnection(); 
+            Statement stmt = conn.createStatement()) {
+                stmt.execute(notifications);
+                System.out.println("Notifications table ready.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+    }
+
     // Temporary test: DELETE LATER
     public static void main(String[] args) {
-        Connection conn = getConnection();
-        if (conn != null) {
-            System.out.println("Connected to database!");
-        }
+        createTables();
     }
 }
