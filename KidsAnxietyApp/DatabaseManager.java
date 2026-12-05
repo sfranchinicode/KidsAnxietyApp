@@ -180,7 +180,8 @@ public class DatabaseManager {
     // Temporary test: DELETE LATER
     public static void main(String[] args) {
         createTables();
-        insertTestUser();
+        //insertTestUser(); //commented out to test DAO
+        UserDAO.createUser("testparent2", "fakehash", "fakesalt", "parent");
         printUsers();
     }
 }
