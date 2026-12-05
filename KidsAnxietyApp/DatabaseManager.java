@@ -1,5 +1,7 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -13,6 +15,11 @@ public class DatabaseManager {
         try{
             // Ask the driver to open database
             Connection conn = DriverManager.getConnection(URL);
+
+            // Turn on foreign key checking for the connection
+            try(Statement stmt = conn.createStatement()) {
+                stmt.execute("PRAGMA foreign_keys = ON");
+            }
             return conn;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -121,10 +128,59 @@ public class DatabaseManager {
             } catch (SQLException e) {
                 e.printStackTrace();
             }
+        }
+
+    public static void insertTestUser() {
+        String sql = "INSERT INTO Users (username, password_hash, salt, role) VALUES (?, ?, ?, ?)";
+        
+        try (Connection conn = getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            
+            // Test User 1 a parent
+            pstmt.setString(1, "testparent");  //username
+            pstmt.setString(2, "fakehash");    //password_hash
+            pstmt.setString(3, "fakesalt");    //salt
+            pstmt.setString(4, "parent");      //role
+            pstmt.executeUpdate();
+
+            // Test User 2 a child
+            pstmt.setString(1, "testchild");
+            pstmt.setString(2, "fakehash2");
+            pstmt.setString(3, "fakesalt2");
+            pstmt.setString(4, "child");
+            pstmt.executeUpdate();
+
+            System.out.println("Test user(s) added.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Read it back
+    public static void printUsers() {
+        String sql = "SELECT user_id, username, role FROM Users";
+
+        try (Connection conn = getConnection();
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql)) {
+
+            // rs.next() moves to the next row. It returns false when none are left
+            while (rs.next()) {
+                int id = rs.getInt("user_id");
+                String name = rs.getString("username");
+                String role = rs.getString("role");
+
+                System.out.println(id + " | " + name + " | " + role);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     // Temporary test: DELETE LATER
     public static void main(String[] args) {
         createTables();
+        insertTestUser();
+        printUsers();
     }
 }
