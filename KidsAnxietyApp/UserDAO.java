@@ -22,4 +22,34 @@ public class UserDAO {
             return false;
         }
     }
+
+    // Returns the matching User, or null if no such username exists
+    public static User findByUsername(String username) {
+        
+        String sql = "SELECT user_id, username, password_hash, salt, role " + 
+                     "FROM Users WHERE username = ?";
+        
+        try (Connection conn = DatabaseManager.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            
+            pstmt.setString(1, username);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                // Username is UNIQUE so only need to check once
+                if (rs.next()) {
+                    return new User(
+                        rs.getInt("user_id"),
+                        rs.getString("username"),
+                        rs.getString("password_hash"),
+                        rs.getString("salt"),
+                        rs.getString("role")
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        // If not found or something went wrong
+        return null; 
+    }
 }

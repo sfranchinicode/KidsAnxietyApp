@@ -181,7 +181,13 @@ public class DatabaseManager {
     public static void main(String[] args) {
         createTables();
         //insertTestUser(); //commented out to test DAO
-        UserDAO.createUser("testparent2", "fakehash", "fakesalt", "parent");
+        // UserDAO.createUser("testparent2", "fakehash", "fakesalt", "parent"); // Commented out, would print stack trace
         printUsers();
+
+        // New Test
+        User u = UserDAO.findByUsername("testparent");
+        System.out.println( u != null ? u.getRole() : "not found");
+        System.out.println(UserDAO.findByUsername("nobody") == null);
+        System.out.println(UserDAO.findByUsername("testparent2") == null);
     }
 }
