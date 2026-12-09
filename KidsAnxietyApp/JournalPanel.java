@@ -1,9 +1,5 @@
 import java.awt.Component;
 import java.awt.Dimension;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -46,30 +42,20 @@ public class JournalPanel extends BasePanel {
 
         // Save button - write to file then navigate home
         saveBtn.addActionListener(e -> {
-            try {
-                BufferedWriter writer = new BufferedWriter(new FileWriter("journal_entries.txt", true));
-                String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-                writer.write("Date: " + now);
-                writer.newLine();
-                writer.write("Mood: " + AppState.selectedMood);
-                writer.newLine();
-                writer.write("Entry: " + textArea.getText());
-                writer.newLine();
-                writer.write("---");
-                writer.newLine();
-                writer.close();
+                if (JournalDAO.saveEntry(AppState.currentChildId, textArea.getText())) {
 
-                // Reset shared state after saving
-                AppState.selectedMood = "";
-                AppState.selectedScore = 0;
+                    // Reset shared state after saving
+                    AppState.selectedMood = "";
+                    AppState.selectedScore = 0;
 
-                //Navigate back to home screen
-                frame.getContentPane().removeAll();
-                frame.add(new ChildHomePanel(frame));
-                frame.revalidate();
+                    //Navigate back to home screen
+                    frame.getContentPane().removeAll();
+                    frame.add(new ChildHomePanel(frame));
+                    frame.revalidate();
                 
-            } catch (Exception ex) {
-                ex.printStackTrace();
+            } else {
+                // Stay on this screen so the entry isnt lost
+                JOptionPane.showMessageDialog(frame, "Could not save your entry. Please try again");
             }
         });
     }
