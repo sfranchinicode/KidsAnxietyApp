@@ -1,8 +1,10 @@
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 public class NotificationDAO {
     
@@ -29,4 +31,31 @@ public class NotificationDAO {
             return false;
         }
     } 
+
+    // Returns every notification for one parent, newest first
+    public static ArrayList<String> getNotifications(int parentId) {
+        ArrayList<String> alerts = new ArrayList<>();
+        
+        String sql = "SELECT message, created_at " +
+                     "FROM Notifications " +
+                     "WHERE parent_id = ? " +
+                     "ORDER BY created_at DESC";
+
+        try (Connection conn = DatabaseManager.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setInt(1, parentId);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    String time = rs.getString("created_at");
+                    String message = rs.getString("message");
+                    alerts.add(time + " - " + message);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return alerts;
+    }
 }
