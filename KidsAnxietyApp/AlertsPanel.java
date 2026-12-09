@@ -1,6 +1,5 @@
 import java.awt.*;
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.util.ArrayList;
 import javax.swing.*;
 
 public class AlertsPanel extends BasePanel {
@@ -21,19 +20,13 @@ public class AlertsPanel extends BasePanel {
         applyTextAreaSettings(alertArea);
         alertArea.setEditable(false); // read-only so parents cannot edit it
 
-        // Try to read the notifications file
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader("notifications.txt"));
-            StringBuilder content = new StringBuilder();
-            String line;
-            while((line = reader.readLine()) != null) {
-                content.append(line).append("\n");
-            }
-            reader.close();
-            alertArea.setText(content.toString());
-        }
-        catch (Exception ex) {
+        // Ask database for this parent's alerts 
+        ArrayList<String> alerts = NotificationDAO.getNotifications(AppState.currentParentId);
+
+        if (alerts.isEmpty()) {
             alertArea.setText("No alerts yet!");
+        } else {
+            alertArea.setText(String.join("\n\n", alerts));
         }
 
         JScrollPane scrollPane = new JScrollPane(alertArea);
