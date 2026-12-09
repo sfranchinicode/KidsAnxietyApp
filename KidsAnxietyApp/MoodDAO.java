@@ -14,7 +14,7 @@ public class MoodDAO {
 
         // Timestamp as text, formatted the same as old text files
         String now = LocalDateTime.now().format(
-            DateTimeFormatter.ofPattern("yyy-MM-dd HH:mm:ss"));
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
 
         try (Connection conn = DatabaseManager.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)) {
