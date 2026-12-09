@@ -5,7 +5,6 @@ import java.awt.Font;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import javax.swing.*;
 
 public class MoodJournalOverviewPanel extends BasePanel {
@@ -23,48 +22,13 @@ public class MoodJournalOverviewPanel extends BasePanel {
 
         add(Box.createRigidArea(new java.awt.Dimension(0,20)));
 
-        // Same mood-to-score mapping in MoodPanel
-        LinkedHashMap<String, Integer> moodScores = new LinkedHashMap<>();
-        moodScores.put("😃 Happy", 5);
-        moodScores.put("😕 Okay", 4);
-        moodScores.put("😟 Worried", 3);
-        moodScores.put("😰 Scared", 2);
-        moodScores.put("😢 Sad", 1);
-        moodScores.put("😡 Angry", 0);
-
-        // Read moods from mood_log.txt
-        ArrayList<String> moods = new ArrayList<>();
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader("mood_log.txt"));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.contains("Mood:")) {
-                    String mood = line.split(":")[1].trim();
-                    moods.add(mood);
-                }
-            }
-            reader.close();
-        }
-        catch (Exception ex) {
-            // File does not exist yet
-        }
-
-        // 5 most recent moods
+        // Last 5 moods from the database, turned back into labels
         ArrayList<String> recentMoods = new ArrayList<>();
-        int start = Math.max(0, moods.size() - 5);
-        for (int i = start; i < moods.size(); i++) {
-            recentMoods.add(moods.get(i));
-        }
-
-        // Average mood score
-        double avgMood = 0;
-        if (!moods.isEmpty()) {
-            int total = 0;
-            for (String m : moods) {
-                total += moodScores.getOrDefault(m, 0);
+        for (int score : MoodDAO.getRecentMoods(AppState.currentChildId)){
+            recentMoods.add(AppState.moodLabel(score));
             }
-            avgMood = (double) total / moods.size();
-        }
+        double avgMood = MoodDAO.getAverageMood(AppState.currentChildId);
+
 
         // Read Journal Entries from journal_entries.txt
         ArrayList<Integer> wordCounts = new ArrayList<>();
