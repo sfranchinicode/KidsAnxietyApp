@@ -17,5 +17,8 @@ public class AppState {
             default: return "Unknown";
         }
     }
+
+    // TEMPORARY: stand-in till login exists. 
+    public static int currentParentId = 2;
 }
 
