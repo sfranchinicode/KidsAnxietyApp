@@ -6,7 +6,7 @@ public class ParentHomePanel extends BasePanel {
     public ParentHomePanel(JFrame frame) {
         super();
         
-        setMenu(frame, "Parent");
+        setMenu(frame, "parent");
 
         setBackground(new Color(255, 255, 204)); // Pick a cooling color for calmness
         add(Box.createVerticalGlue()); // Push content down
