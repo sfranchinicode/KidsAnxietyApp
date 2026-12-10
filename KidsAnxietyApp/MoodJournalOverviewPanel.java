@@ -2,8 +2,6 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.util.ArrayList;
 import javax.swing.*;
 
@@ -32,30 +30,13 @@ public class MoodJournalOverviewPanel extends BasePanel {
 
         // Read Journal Entries from journal_entries.txt
         ArrayList<Integer> wordCounts = new ArrayList<>();
-        String lastEntryTime = null;
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader("journal_entries.txt"));
-            StringBuilder fullText = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                fullText.append(line).append("\n");
-            }
-            reader.close();
 
-            String[] entries = fullText.toString().split("---");
-            for (String entry : entries) {
-                String[] lines = entry.trim().split("\n");
-                if (lines.length < 3) continue; // skip incomplete entries
-                String dateLine = lines[0];
-                String entryLine = lines[2]; 
-                int wordCount = entryLine.replace("Entry: ", "").trim().split("\\s+").length;
-                wordCounts.add(wordCount);
-                lastEntryTime = dateLine.replace("Date: ", "").trim();
-            }
+        for (String text : JournalDAO.getEntryTexts(AppState.currentChildId)){
+            int wordCount = text.trim().split("\\s+").length;
+            wordCounts.add(wordCount);
         }
-        catch (Exception ex) {
-            // File does not exist yet
-        }
+
+        String lastEntryTime = JournalDAO.getLastEntryTime(AppState.currentChildId);
 
         double avgWords = 0;
         if (!wordCounts.isEmpty()) {
