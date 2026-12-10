@@ -5,6 +5,10 @@ import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
+
+        // Create new tables before the UI opens
+        DatabaseManager.createTables(); 
+        
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Kids Anxiety App");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
