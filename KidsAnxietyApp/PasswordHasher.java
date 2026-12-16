@@ -34,9 +34,13 @@ public class PasswordHasher {
 
     // Switched from .equals to MessageDigest for better security focus design and avoid timing leaks
     public static boolean verify(String password, String salt, String storedHash) {
-        return MessageDigest.isEqual(
-            Base64.getDecoder().decode(storedHash),
-            Base64.getDecoder().decode(hash(password, salt))
-        );
+        try {
+            return MessageDigest.isEqual(
+                Base64.getDecoder().decode(storedHash),
+                Base64.getDecoder().decode(hash(password, salt))
+            );
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            return false;  // Corrupted row, fail the login dont crash the app
+        }
     }
 }
