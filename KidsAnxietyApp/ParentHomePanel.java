@@ -74,7 +74,7 @@ public class ParentHomePanel extends BasePanel {
         add(Box.createRigidArea(new java.awt.Dimension(0,10)));
 
         // Button 6 - Therapist Collaboration (placeholder)
-        JButton btn6 = new JButton("Therapist Collaberation");
+        JButton btn6 = new JButton("Therapist Collaboration");
         btn6.setAlignmentX(CENTER_ALIGNMENT);
         btn6.addActionListener(e -> {
             JOptionPane.showMessageDialog(frame, "Coming Soon!");
