@@ -10,7 +10,12 @@ public class ScratchMain {
 
     public static void main(String[] args) {
         DatabaseManager.createTables();
-        seed("parent1", "parentpass1", "parent");
-        seed("child1", "childpass1", "child");
+        // seed("parent1", "parentpass1", "parent");
+        // seed("child1", "childpass1", "child");
+
+        System.out.println(AuthenticationService.authenticate("parent1", "parentpass1") != null);  // True
+        System.out.println(AuthenticationService.authenticate("parent1", "wrong") != null);        // False
+        System.out.println(AuthenticationService.authenticate("nobody", "x") != null);             // False
+        System.out.println(AuthenticationService.authenticate("", "") != null);                    // False
     }
 }

@@ -5,6 +5,7 @@ import javax.swing.*;
 public class AlertsPanel extends BasePanel {
     public AlertsPanel (JFrame frame) {
         super();
+        if (denyUnlessParent(frame)) return;
 
         setMenu(frame, "Parent");
         setBackground(new Color(0, 153, 76));

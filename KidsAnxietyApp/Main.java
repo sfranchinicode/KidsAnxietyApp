@@ -15,8 +15,8 @@ public class Main {
             frame.setSize(400,600);
             frame.setLocationRelativeTo(null); // Center window on the screen
 
-            LaunchPanel launchPanel = new LaunchPanel(frame);
-            frame.add(launchPanel);
+            LoginPanel loginPanel = new LoginPanel(frame);
+            frame.add(loginPanel);
 
             frame.setVisible(true);
         });

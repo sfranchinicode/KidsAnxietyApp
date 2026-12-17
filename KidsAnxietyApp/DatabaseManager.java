@@ -180,14 +180,45 @@ public class DatabaseManager {
     // Temporary test: DELETE LATER
     public static void main(String[] args) {
         createTables();
-        //insertTestUser(); //commented out to test DAO
+        // insertTestUser(); //commented out to test DAO
         // UserDAO.createUser("testparent2", "fakehash", "fakesalt", "parent"); // Commented out, would print stack trace
         printUsers();
 
         // New Test
-        User u = UserDAO.findByUsername("testparent");
-        System.out.println( u != null ? u.getRole() : "not found");
-        System.out.println(UserDAO.findByUsername("nobody") == null);
-        System.out.println(UserDAO.findByUsername("testparent2") == null);
+        // User u = UserDAO.findByUsername("testparent");
+        // System.out.println( u != null ? u.getRole() : "not found");
+        // System.out.println(UserDAO.findByUsername("nobody") == null);
+        // System.out.println(UserDAO.findByUsername("testparent2") == null);
+
+        // Testing MoodDAO
+        // MoodDAO.saveMood(AppState.currentChildId, 2);
+        // System.out.println(MoodDAO.getRecentMoods(AppState.currentChildId));
+        // System.out.println(MoodDAO.getAverageMood(AppState.currentChildId));
+
+        /* for (int score : MoodDAO.getRecentMoods(AppState.currentChildId)) {
+            System.out.println(AppState.moodLabel(score));
+        }
+        */
+
+        // JournalDAO.saveEntry(AppState.currentChildId, "Test Entry from the DAO"); // Commented out
+        // ComfortDAO.saveRequest(AppState.currentChildId, "I could use a hug");
+        // NotificationDAO.saveNotification(AppState.currentParentId, AppState.currentChildId, "I could use a hug");
+
+        /* 
+        for (String line : NotificationDAO.getNotifications(AppState.currentParentId)) {
+            System.out.println(line);
+        }
+        */
+
+        // Testing JournalDAO Commented out to test hashing 
+        // System.out.println(JournalDAO.getEntryTexts(AppState.currentChildId));
+        // System.out.println(JournalDAO.getLastEntryTime(AppState.currentChildId));
+        // System.out.println();
+
+        System.out.println();
+        String salt = PasswordHasher.newSalt();
+        String h = PasswordHasher.hash("secret123", salt);
+        System.out.println(PasswordHasher.verify("secret123", salt, h));
+        System.out.println(PasswordHasher.verify("wrong", salt, h));
     }
 }

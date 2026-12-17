@@ -14,6 +14,17 @@ public class BasePanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
     }
 
+    // Returns true and sends user to login screen if current user is NOT a parent
+    protected boolean denyUnlessParent(JFrame frame) {
+        if (SessionManager.isParent()) {
+            return false;
+        }
+        frame.getContentPane().removeAll();
+        frame.add(new LoginPanel(frame));
+        frame.revalidate();
+        return true;  // denied
+    }
+
     protected void applyTextAreaSettings(JTextArea area) {
         area.setLineWrap(true);
         area.setWrapStyleWord(true);
@@ -50,10 +61,19 @@ public class BasePanel extends JPanel {
                 JOptionPane.showMessageDialog(frame, "Coming Soon");
             });
 
+            JMenuItem logOut = new JMenuItem("Log out");
+            logOut.addActionListener(e -> {
+                SessionManager.clear();
+                frame.setContentPane(new LoginPanel(frame));
+                frame.revalidate();
+                frame.repaint();
+            });
+
             menu.add(moodItem);
             menu.add(journalItem);
             menu.add(helpItem);
             menu.add(calmItem);
+            menu.add(logOut);
         }
 
         else {
@@ -96,6 +116,14 @@ public class BasePanel extends JPanel {
                 JOptionPane.showMessageDialog(frame, "Coming Soon");
             });
 
+            JMenuItem logOut = new JMenuItem("Log Out");
+            logOut.addActionListener(e -> {
+                SessionManager.clear();
+                frame.setContentPane(new LoginPanel(frame));
+                frame.revalidate();
+                frame.repaint();
+            });
+
             menu.add(overviewItem);
             menu.add(alertsItem);
             menu.add(guidanceItem);
@@ -103,6 +131,7 @@ public class BasePanel extends JPanel {
             menu.add(emergencyItem);
             menu.add(therapistItem);
             menu.add(addChildItem);
+            menu.add(logOut);
         }
 
         menuBar.add(menu);

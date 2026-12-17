@@ -5,6 +5,7 @@ import javax.swing.*;
 public class ParentHomePanel extends BasePanel {
     public ParentHomePanel(JFrame frame) {
         super();
+        if (denyUnlessParent(frame)) return;
         
         setMenu(frame, "parent");
 
@@ -72,7 +73,7 @@ public class ParentHomePanel extends BasePanel {
 
         add(Box.createRigidArea(new java.awt.Dimension(0,10)));
 
-        // Button 6 - Therapist Collaberation (placeholder)
+        // Button 6 - Therapist Collaboration (placeholder)
         JButton btn6 = new JButton("Therapist Collaberation");
         btn6.setAlignmentX(CENTER_ALIGNMENT);
         btn6.addActionListener(e -> {

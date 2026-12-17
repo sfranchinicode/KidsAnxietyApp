@@ -1,8 +1,4 @@
 import java.awt.Font;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.*;
@@ -39,17 +35,9 @@ public class MoodPanel extends BasePanel{
             btn.addActionListener(e -> {
                 AppState.selectedMood = mood;
                 AppState.selectedScore = score;
-                try {
-                    // Write to mood_log.txt
-                    BufferedWriter writer = new BufferedWriter(new FileWriter("mood_log.txt", true));
-                    String now = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-                    writer.write("Mood: " + mood);
-                    writer.newLine();
-                    writer.close();
-                }
-                catch (Exception ex) {
-                    ex.printStackTrace();
-                }
+                
+                MoodDAO.saveMood(AppState.currentChildId, score);
+                
                 frame.getContentPane().removeAll();
                 frame.add(new JournalPanel(frame));
                 frame.revalidate();

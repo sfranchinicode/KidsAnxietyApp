@@ -8,6 +8,7 @@ import javax.swing.*;
 public class MoodJournalOverviewPanel extends BasePanel {
     public MoodJournalOverviewPanel(JFrame frame) {
         super();
+        if (denyUnlessParent(frame)) return;
 
         setMenu(frame, "Parent");
         setBackground(new Color(255, 255, 204));

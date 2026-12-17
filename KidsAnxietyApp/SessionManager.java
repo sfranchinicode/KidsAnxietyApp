@@ -23,4 +23,4 @@ public class SessionManager {
     public static boolean isParent() {
         return isLoggedIn() && currentUser.getRole().equals("parent");
     }
-}
+} 
