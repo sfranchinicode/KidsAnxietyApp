@@ -1,6 +1,5 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -129,32 +128,6 @@ public class DatabaseManager {
                 e.printStackTrace();
             }
         }
-
-    public static void insertTestUser() {
-        String sql = "INSERT INTO Users (username, password_hash, salt, role) VALUES (?, ?, ?, ?)";
-        
-        try (Connection conn = getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            
-            // Test User 1 a parent
-            pstmt.setString(1, "testparent");  //username
-            pstmt.setString(2, "fakehash");    //password_hash
-            pstmt.setString(3, "fakesalt");    //salt
-            pstmt.setString(4, "parent");      //role
-            pstmt.executeUpdate();
-
-            // Test User 2 a child
-            pstmt.setString(1, "testchild");
-            pstmt.setString(2, "fakehash2");
-            pstmt.setString(3, "fakesalt2");
-            pstmt.setString(4, "child");
-            pstmt.executeUpdate();
-
-            System.out.println("Test user(s) added.");
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
 
     // Read it back
     public static void printUsers() {
