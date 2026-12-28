@@ -22,6 +22,25 @@ public class SystemTest {
             AuthenticationService.authenticate("child1", "childpass1");
             System.out.println("Run " + i + ": " + (System.nanoTime() - start) / 1_000_000 + " ms");
         }
+
+        // Scale Test to add 1,000 mood rows then re-time the reads
+        long insertStart = System.nanoTime();
+        for (int i = 0; i < 1000; i++) {
+            MoodDAO.saveMood(AppState.currentChildId, 3);
+        }
+        System.out.println("1,000 inserts: " + (System.nanoTime() - insertStart) / 1_000_000 + " ms");
+
+        for (int i = 1; i <= 5; i++) {
+            long start = System.nanoTime();
+            MoodDAO.getRecentMoods(AppState.currentChildId);
+            System.out.println("Read after 1000 " + i + ": " + (System.nanoTime() - start) / 1_000_000 + " ms");
+        }
+
+        for (int i = 1; i <= 5; i++) {
+            long start = System.nanoTime();
+            MoodDAO.getAverageMood(AppState.currentChildId);
+            System.out.println("Average after 1000 " + i + ": " + (System.nanoTime() - start) / 1_000_000 + " ms");
+        }
         
         // Test 1 valid child login and parent login should succeed
         check("UC1 child login", AuthenticationService.authenticate("child1", "childpass1") != null, true);
